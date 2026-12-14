@@ -1,5 +1,8 @@
 {
   "mcpServers": {
-    "garagem": { "type": "http", "url": "https://app.garagem.ai/api/mcp" }
+    "garagem": {
+      "type": "http",
+      "url": "https://app.garagem.ai/api/mcp?catalog=claude"
+    }
   }
 }

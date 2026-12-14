@@ -1,7 +1,5 @@
 # Garagem para Claude
 
-No Claude web, o relatório de interesse em imóveis inclui até os primeiros 50 grupos de cidade/bairro, com indicação de cobertura quando há mais grupos. Os totais do portfólio e a evolução mensal continuam abrangendo o relatório autorizado completo.
-
 Consulte sua carteira de imóveis, acompanhe negociações e tarefas e analise os resultados da imobiliária pelo Claude. O plugin reúne orientações para imóveis e CRM, relatórios e configuração da conexão com o Garagem. É necessário ter uma conta no Garagem e acesso à imobiliária que deseja consultar.
 
 ## Conectar
@@ -19,6 +17,10 @@ Em uma nova conversa, habilite o Garagem no menu de plugins e experimente:
 Para criar uma tarefa, indique a negociação e a data desejada. O Claude deve confirmar o resultado do Garagem antes de informar que a tarefa foi criada. Relatórios indisponíveis ou sem dados são apresentados como tal.
 
 ## Relatórios e limites
+
+O plugin usa o catálogo de 31 ferramentas em `https://app.garagem.ai/api/mcp?catalog=claude`, incluindo os vinte relatórios de analytics. Esse endereço mantém o mesmo catálogo para Claude, Claude Code e ferramentas de revisão.
+
+O relatório de interesse em imóveis inclui até os primeiros 50 grupos de cidade/bairro, com indicação de cobertura quando há mais grupos. Os totais do portfólio e a evolução mensal continuam abrangendo o relatório autorizado completo.
 
 As orientações cobrem os vinte relatórios de analytics de aquisição, campanhas, investimento, sites, interesse em imóveis e acessos da equipe, além do resumo operacional. Os fluxos não fazem compras, pagamentos, transferências, envio de mensagens a clientes, alterações de acesso, exclusões ou assinatura de contratos. Outros clientes MCP podem oferecer ferramentas adicionais; as orientações deste plugin mantêm esse limite.
 

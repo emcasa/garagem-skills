@@ -61,4 +61,4 @@ This analytics workflow reads reports only. It does not create marketing investm
 
 ## Geographic report coverage
 
-On Claude web, the listing-interest report returns at most the first 50 city/neighborhood groups in report order. When coverage.geoBreakdown.truncated is true, disclose returnedGroups and totalGroups and do not present those rows as the complete geographic distribution. Portfolio totals and monthly trends remain the authoritative full report values; do not recalculate them from the displayed subset.
+This plugin's workflow catalog returns at most the first 50 city/neighborhood groups in report order. When coverage.geoBreakdown.truncated is true, disclose returnedGroups and totalGroups and do not present those rows as the complete geographic distribution. Portfolio totals and monthly trends remain the authoritative full report values; do not recalculate them from the displayed subset.

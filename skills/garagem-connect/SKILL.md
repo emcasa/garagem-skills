@@ -5,7 +5,7 @@ description: Set up or troubleshoot the Garagem plugin when its tools are missin
 
 # Connect Garagem
 
-The server is https://app.garagem.ai/api/mcp using Streamable HTTP and OAuth 2.1 with dynamic client registration and PKCE. The full /api/mcp path is required. Never ask the person to paste passwords, API keys, access tokens, refresh tokens, session cookies or authorization codes into chat.
+The server is https://app.garagem.ai/api/mcp?catalog=claude using Streamable HTTP and OAuth 2.1 with dynamic client registration and PKCE. The full /api/mcp path and catalog=claude query parameter are required for this plugin. Never ask the person to paste passwords, API keys, access tokens, refresh tokens, session cookies or authorization codes into chat.
 
 1. Install/open this plugin and use its supported Connect/Authorize flow. Let the person sign in on Garagem and choose the intended workspace in the consent screen. Do not submit consent on their behalf.
 2. Confirm the account and workspace shown by Garagem before the person accepts. Authorization binds this connection to that workspace; switching the browser workspace later does not change the connection's binding.
