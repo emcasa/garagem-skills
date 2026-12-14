@@ -58,3 +58,7 @@ Lead with the finding, then a compact table showing period, measure, current val
 For charts, preserve report data and labels; do not smooth or invent missing points. Identify which report supports the conclusion. Use source links only when returned or otherwise verified. Frame possible explanations as hypotheses rather than causal findings.
 
 This analytics workflow reads reports only. It does not create marketing investments, buy ads, change budgets, send campaigns, purchase services or process payments. A request for a follow-up task can use the explicitly authorized CRM workflow separately.
+
+## Geographic report coverage
+
+The Claude listing-interest report returns at most the first 50 city/neighborhood groups in report order. When coverage.geoBreakdown.truncated is true, disclose returnedGroups and totalGroups and do not present those rows as the complete geographic distribution. Portfolio totals and monthly trends remain the authoritative full report values; do not recalculate them from the displayed subset.

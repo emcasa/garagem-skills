@@ -1,5 +1,7 @@
 # Garagem para Claude
 
+O relatório de interesse em imóveis inclui até os primeiros 50 grupos de cidade/bairro, com indicação de cobertura quando há mais grupos. Os totais do portfólio e a evolução mensal continuam abrangendo o relatório autorizado completo.
+
 Consulte sua carteira de imóveis, acompanhe negociações e tarefas e analise os resultados da imobiliária pelo Claude. O plugin reúne orientações para imóveis e CRM, relatórios e configuração da conexão com o Garagem. É necessário ter uma conta no Garagem e acesso à imobiliária que deseja consultar.
 
 ## Conectar
