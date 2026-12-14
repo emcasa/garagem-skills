@@ -14,6 +14,6 @@
   "supportUrl": "https://www.garagem.ai/",
   "documentationUrl": "https://docs.garagem.ai/integracoes/mcp",
   "termsOfServiceUrl": "https://www.garagem.ai/termos",
-  "repository": "https://github.com/emcasa/garagem-claude",
+  "repository": "https://github.com/emcasa/garagem-skills",
   "icon": ".claude-plugin/icon.png"
 }

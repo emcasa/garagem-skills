@@ -1,8 +1,8 @@
-# Garagem para Claude
+# Garagem Skills
 
-Consulte sua carteira de imóveis, acompanhe negociações e tarefas e analise os resultados da imobiliária pelo Claude. O plugin reúne orientações para imóveis e CRM, relatórios e configuração da conexão com o Garagem. É necessário ter uma conta no Garagem e acesso à imobiliária que deseja consultar.
+Skills e integrações MCP do Garagem para consultar imóveis, acompanhar negociações e tarefas e analisar os resultados da imobiliária em assistentes de IA. As orientações cobrem imóveis e CRM, relatórios e configuração da conexão com o Garagem. O pacote disponível neste repositório inclui o plugin para Claude. É necessário ter uma conta no Garagem e acesso à imobiliária que deseja consultar.
 
-## Conectar
+## Conectar no Claude
 
 Instale o plugin e abra a seção de conectores na página dele. Conecte o Garagem, entre na sua conta e confira a imobiliária antes de autorizar. A conexão usa OAuth; não cole senhas, chaves ou códigos de autorização em uma conversa. O acesso respeita suas permissões e os recursos disponíveis na sua conta.
 
