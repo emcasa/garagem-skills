@@ -1,0 +1,31 @@
+# Garagem para Claude
+
+Consulte sua carteira de imóveis, acompanhe negociações e tarefas e analise os resultados da imobiliária pelo Claude. O plugin reúne orientações para imóveis e CRM, relatórios e configuração da conexão com o Garagem. É necessário ter uma conta no Garagem e acesso à imobiliária que deseja consultar.
+
+## Conectar
+
+Instale o plugin e abra a seção de conectores na página dele. Conecte o Garagem, entre na sua conta e confira a imobiliária antes de autorizar. A conexão usa OAuth; não cole senhas, chaves ou códigos de autorização em uma conversa. O acesso respeita suas permissões e os recursos disponíveis na sua conta.
+
+Em uma nova conversa, habilite o Garagem no menu de plugins e experimente:
+
+- “Mostre apartamentos à venda em São Paulo por até R$ 800 mil.”
+- “Resuma minhas negociações em andamento e os acompanhamentos atrasados.”
+- “Compare os leads, CAC e CPL por canal no mês passado.”
+- “Mostre a evolução mensal de visitas e leads do site.”
+- “Quais corretores acessaram o Garagem hoje?”
+
+Para criar uma tarefa, indique a negociação e a data desejada. O Claude deve confirmar o resultado do Garagem antes de informar que a tarefa foi criada. Relatórios indisponíveis ou sem dados são apresentados como tal.
+
+## Relatórios e limites
+
+As orientações cobrem os vinte relatórios de analytics de aquisição, campanhas, investimento, sites, interesse em imóveis e acessos da equipe, além do resumo operacional. Os fluxos não fazem compras, pagamentos, transferências, envio de mensagens a clientes, alterações de acesso, exclusões ou assinatura de contratos. Outros clientes MCP podem oferecer ferramentas adicionais; as orientações deste plugin mantêm esse limite.
+
+## Privacidade e suporte
+
+As consultas usam a conexão autenticada com o Garagem. Confira as políticas do Garagem e do Claude antes de compartilhar informações sensíveis. Para remover o acesso, desconecte o Garagem no Claude ou revogue a autorização em Segurança → Aplicações conectadas no Garagem.
+
+- [Garagem e suporte](https://www.garagem.ai/)
+- [Privacidade](https://www.garagem.ai/privacidade)
+- [Termos de serviço](https://www.garagem.ai/termos)
+
+Licença proprietária; consulte LICENSE.

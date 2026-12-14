@@ -1,0 +1,14 @@
+{
+  "name": "garagem",
+  "displayName": "Garagem",
+  "version": "0.1.0",
+  "description": "Consulte imóveis, acompanhe negociações e tarefas e analise leads, campanhas, CAC, CPL, tráfego do site e atividade da equipe no Garagem.",
+  "author": {
+    "name": "Garagem",
+    "url": "https://www.garagem.ai/"
+  },
+  "homepage": "https://www.garagem.ai/",
+  "license": "UNLICENSED",
+  "keywords": ["garagem", "real-estate", "crm", "analytics", "imobiliaria"],
+  "privacyPolicyUrl": "https://www.garagem.ai/privacidade"
+}

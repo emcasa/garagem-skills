@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "garagem": { "type": "http", "url": "https://app.garagem.ai/api/mcp" }
+  }
+}
