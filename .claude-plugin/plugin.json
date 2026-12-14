@@ -10,5 +10,10 @@
   "homepage": "https://www.garagem.ai/",
   "license": "UNLICENSED",
   "keywords": ["garagem", "real-estate", "crm", "analytics", "imobiliaria"],
-  "privacyPolicyUrl": "https://www.garagem.ai/privacidade"
+  "privacyPolicyUrl": "https://www.garagem.ai/privacidade",
+  "supportUrl": "https://www.garagem.ai/",
+  "documentationUrl": "https://docs.garagem.ai/integracoes/mcp",
+  "termsOfServiceUrl": "https://www.garagem.ai/termos",
+  "repository": "https://github.com/emcasa/garagem-claude",
+  "icon": ".claude-plugin/icon.png"
 }
