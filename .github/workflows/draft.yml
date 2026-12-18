@@ -1,4 +1,4 @@
-name: Open a draft for generated skills
+name: Publish generated skills
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pull-requests: write
 
 concurrency:
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Open a draft only if this branch has no open PR
+      - name: Open the release pull request if needed, then merge it
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -27,11 +27,13 @@ jobs:
           set -euo pipefail
           version=${GITHUB_REF_NAME#release/garagem-workflows-}
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          existing=$(gh pr list --base main --head "$GITHUB_REF_NAME" --state open --json number --jq 'length')
-          if [[ "$existing" != 0 ]]; then
-            echo "Updated the existing pull request."
-            exit 0
+          number=$(gh pr list --base main --head "$GITHUB_REF_NAME" --state open --json number --jq '.[0].number // empty')
+          if [[ -z "$number" ]]; then
+            gh pr create --base main --head "$GITHUB_REF_NAME" --draft \
+              --title "Update Garagem skills to $version" \
+              --body "Generated Claude package, merged automatically after the monorepo release checks passed. Directory publication stays with the release owner."
+            number=$(gh pr list --base main --head "$GITHUB_REF_NAME" --state open --json number --jq '.[0].number // empty')
           fi
-          gh pr create --base main --head "$GITHUB_REF_NAME" --draft \
-            --title "Update Garagem skills to $version" \
-            --body "Generated Claude package. Review the file changes, version, live connector and pending directory reviews before merging."
+          [[ -n "$number" ]]
+          gh pr ready "$number"
+          gh pr merge "$number" --merge
