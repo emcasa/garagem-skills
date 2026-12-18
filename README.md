@@ -18,7 +18,7 @@ Para criar uma tarefa, indique a negociação e a data desejada. O Claude deve c
 
 ## Relatórios e limites
 
-O plugin usa o catálogo de 31 ferramentas em `https://app.garagem.ai/api/mcp?catalog=claude`, incluindo os vinte relatórios de analytics. Esse endereço mantém o mesmo catálogo para Claude, Claude Code e ferramentas de revisão.
+O plugin usa o catálogo de fluxos públicos em `https://app.garagem.ai/api/mcp/workflows`, incluindo os vinte relatórios de analytics. Esse endereço mantém o mesmo catálogo para Claude, Claude Code e ferramentas de revisão.
 
 O relatório de interesse em imóveis inclui até os primeiros 50 grupos de cidade/bairro, com indicação de cobertura quando há mais grupos. Os totais do portfólio e a evolução mensal continuam abrangendo o relatório autorizado completo.
 
@@ -33,3 +33,9 @@ As consultas usam a conexão autenticada com o Garagem. Confira as políticas do
 - [Termos de serviço](https://www.garagem.ai/termos)
 
 Licença proprietária; consulte LICENSE.
+
+## Sites no editor e no Studio
+
+A versão 0.2.0 permite consultar sites autorizados, solicitar alterações em rascunho, acompanhar o resultado e publicar após confirmação explícita. Alterar um rascunho não publica o site. Edição com IA e publicação podem consumir recursos da conta; pagamentos continuam fora dos fluxos do plugin.
+
+Os pacotes usam as mesmas definições de ensaio em `skills/garagem/references/site-review-cases.md`. Execute alterações apenas em uma conta de demonstração e com orçamento autorizado. A geração do ZIP não executa esses ensaios nem confirma o deploy das ferramentas no servidor.

@@ -5,7 +5,7 @@ description: Set up or troubleshoot the Garagem plugin when its tools are missin
 
 # Connect Garagem
 
-The server is https://app.garagem.ai/api/mcp?catalog=claude using Streamable HTTP and OAuth 2.1 with dynamic client registration and PKCE. The full /api/mcp path and catalog=claude query parameter are required for this plugin. Never ask the person to paste passwords, API keys, access tokens, refresh tokens, session cookies or authorization codes into chat.
+The server is https://app.garagem.ai/api/mcp/workflows using Streamable HTTP and OAuth 2.1 with dynamic client registration and PKCE. The full /api/mcp/workflows path is required. Never ask the person to paste passwords, API keys, access tokens, refresh tokens, session cookies or authorization codes into chat.
 
 1. Install/open this plugin and use its supported Connect/Authorize flow. Let the person sign in on Garagem and choose the intended workspace in the consent screen. Do not submit consent on their behalf.
 2. Confirm the account and workspace shown by Garagem before the person accepts. Authorization binds this connection to that workspace; switching the browser workspace later does not change the connection's binding.
@@ -17,7 +17,7 @@ The server is https://app.garagem.ai/api/mcp?catalog=claude using Streamable HTT
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Garagem is installed but tools are absent | Open the connection, refresh metadata, start a new chat and explicitly select Garagem. If still absent, capture the exact host error.                                                 |
 | OAuth sign-in or consent fails            | Check the supported sign-in flow and the workspace shown; do not weaken MFA, copy credentials or repeatedly reconnect blindly.                                                        |
-| Tool returns 401 or invalid_token         | Use the normal reconnect/authorize flow. Do not inspect or reuse another person's stored token.                                                                                       |
+| Tool returns 401 or invalid_token         | Let the host refresh the session. If it still fails, use OAuth once. If reconnection repeats, stop and report the failing step. Never replay a write.                                 |
 | Tool returns 403 / permission denied      | Report the rejected action. A Garagem workspace administrator can review the member's role, MCP enablement and allowed profiles. Connection success alone does not grant data access. |
 | Analytics entitlement unavailable         | Explain that the report requires the account's marketing_analytics capability or other returned entitlement; keep available report sections and do not bypass the gate.               |
 | Successful result is empty                | Explain that the search returned no matching accessible records. Check requested filters before treating it as a permission failure.                                                  |
