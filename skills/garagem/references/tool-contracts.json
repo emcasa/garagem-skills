@@ -1,7 +1,7 @@
 {
   "source": "Reviewed Garagem MCP workflow metadata and capability contracts",
   "purpose": "Generated workflow reference only. Live discovery and server authorization remain authoritative.",
-  "fingerprint": "99f9b34e072ebf639e2b3aa96101ff5486c7421b8407ec77965f2761663020d5",
+  "fingerprint": "c1c3cc445ff722cb8c524922c6027a24183616be72a0f6e8fa35b90d17550ace",
   "tools": [
     {
       "id": "analytics.get_cac_cpl",
@@ -10,7 +10,6 @@
       "description": "Read customer acquisition cost and cost per lead for an authorized period, including available spend and acquisition totals.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "dateRange": {
@@ -105,7 +104,6 @@
       "description": "Read channel-level acquisition costs with separate snapshot and lead-cohort views.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "dateRange": {
@@ -191,7 +189,6 @@
       "description": "Read marketing spend, acquisition, CAC and CPL time series for an authorized period.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "dateRange": {
@@ -291,7 +288,6 @@
       "description": "Read aggregate campaign spend, leads, wins, CPL, ROAS and time to close for a period.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "dateRange": {
@@ -381,7 +377,6 @@
       "description": "Read a selected campaign-performance metric over time with the supplied period and filters.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "dateRange": {
@@ -496,7 +491,6 @@
       "description": "Read the current state of deal or listing cohorts whose pipeline cycles began in a period. Cohort counts are distinct from period event totals.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "entityType": {
@@ -553,7 +547,6 @@
       "description": "Read active-listing lead counts, price statistics and monthly lead trends. Geographic detail contains at most the first 50 city/neighborhood groups in report order; coverage identifies omitted groups. Portfolio totals cover the full authorized report.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "monthlyLeadsRange": {
@@ -585,7 +578,6 @@
       "description": "Read leads, wins, investment, CAC and CPL by channel, source, medium and campaign.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "dateRange": {
@@ -675,7 +667,6 @@
       "description": "Read customer counts by first-touch attribution and totals with or without attribution.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "dateRange": {
@@ -778,7 +769,6 @@
       "description": "Read customer acquisition time series grouped by source, medium, campaign, customer type or channel.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "dateRange": {
@@ -876,7 +866,6 @@
       "description": "Read aggregate customer counts, wins, active and lost customers, demand and supply, and orphaned records for a period.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "dateRange": {
@@ -979,7 +968,6 @@
       "description": "Read existing marketing spend totals and breakdowns by channel, campaign and source.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "dateRange": {
@@ -1008,7 +996,6 @@
       "description": "Read monthly deal counts grouped by marketing channel over the report's fixed last-twelve-month window.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {},
         "additionalProperties": false
@@ -1026,7 +1013,6 @@
       "description": "Read authorized members' login and session activity, including the report's broker-role classification. Login activity is distinct from production ranking.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "dateRange": {
@@ -1071,7 +1057,6 @@
       "description": "Read website visits, leads and conversion metrics for a period.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "from": {
@@ -1099,7 +1084,6 @@
       "description": "Read website visitors, page views and website leads aggregated by month.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "from": {
@@ -1134,7 +1118,6 @@
       "description": "Read daily page views, unique visitors and website leads for a period, optionally filtered by site.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "from": {
@@ -1169,7 +1152,6 @@
       "description": "Read per-campaign spend, leads, wins, CPL, ROAS, revenue and available advertising-platform metrics.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "dateRange": {
@@ -1264,10 +1246,9 @@
       "id": "analytics.list_marketing_investment_inventory",
       "transportName": "analytics_list_marketing_investment_inventory",
       "title": "List marketing investments",
-      "description": "Read existing tenant marketing investment rows for the last ninety days, excluding provider payloads and advertising credentials.",
+      "description": "Read existing tenant marketing investment rows for the last ninety days, excluding raw provider payloads.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {},
         "additionalProperties": false
@@ -1285,7 +1266,6 @@
       "description": "List the connected workspace's published marketing sites and publication status.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {},
         "additionalProperties": false
@@ -1303,7 +1283,6 @@
       "description": "Create a requested CRM task on an accessible deal with the supplied title, type, due date and assignment. Changes workspace data.",
       "version": 2,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "title": {
@@ -1404,7 +1383,6 @@
       "description": "Apply a plain-language change to a website the account can edit. Saves a draft and never publishes. Changes workspace data.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "siteId": {
@@ -1441,7 +1419,6 @@
       "description": "Read an accessible deal's transaction type, stage, status and title.",
       "version": 2,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "dealId": {
@@ -1465,7 +1442,6 @@
       "description": "Read an accessible deal's contacts, products, ownership, lifecycle, history and next actions.",
       "version": 2,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "dealId": {
@@ -1495,7 +1471,6 @@
       "description": "Read overdue, current and upcoming follow-ups for an accessible deal or broker agenda.",
       "version": 2,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "dealId": {
@@ -1546,7 +1521,6 @@
       "description": "Read one website the account can edit: editing mode, public address, publication state, pages and blocks or the recent Studio conversation.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "siteId": {
@@ -1571,7 +1545,6 @@
       "description": "Read the status and reply of a website change started with Change a website.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "siteId": {
@@ -1601,7 +1574,6 @@
       "description": "List deals visible to the connected account, with supplied search, ownership, state and transaction-type filters.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "state": {
@@ -1687,7 +1659,6 @@
       "description": "List the connected workspace's websites with name, address, type, editing mode and publication status.",
       "version": 2,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {},
         "additionalProperties": false
@@ -1705,7 +1676,6 @@
       "description": "List accessible tasks or visits with supplied assignment, status and date filters.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "type": {
@@ -1770,7 +1740,6 @@
       "description": "Publish a website's current draft to its public address after the user confirms. Changes the public website.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "siteId": {
@@ -1800,7 +1769,6 @@
       "description": "Read the connected workspace's authorized operational summary and available health slices.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "windowDays": {
@@ -1826,7 +1794,6 @@
       "description": "Read operational period KPIs, metric definitions and report data for the connected workspace.",
       "version": 3,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "period": {
@@ -1916,7 +1883,6 @@
       "description": "Read the connected account's current action queue and available operational priorities.",
       "version": 1,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "targetUserId": {
@@ -1938,7 +1904,6 @@
       "description": "Read an accessible listing's detailed property information using a returned listing identifier or visible code.",
       "version": 4,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "listingId": {
@@ -1963,7 +1928,6 @@
       "description": "Search the connected workspace's property catalog with supplied filters. Returns matching accessible listings and search context. Does not send messages or recommendations to external recipients.",
       "version": 2,
       "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "query": {

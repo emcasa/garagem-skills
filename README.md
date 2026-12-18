@@ -42,6 +42,6 @@ Licença proprietária; consulte LICENSE.
 
 ## Sites no editor e no Studio
 
-A versão 0.2.0 permite consultar sites autorizados, solicitar alterações em rascunho, acompanhar o resultado e publicar após confirmação explícita. Alterar um rascunho não publica o site. Edição com IA e publicação podem consumir recursos da conta; pagamentos continuam fora dos fluxos do plugin.
+A versão 0.2.1 permite consultar sites autorizados, solicitar alterações em rascunho, acompanhar o resultado e publicar após confirmação explícita. Alterar um rascunho não publica o site. Edição com IA e publicação podem consumir recursos da conta; pagamentos continuam fora dos fluxos do plugin.
 
 Os pacotes usam as mesmas definições de ensaio em `skills/garagem/references/site-review-cases.md`. Execute alterações apenas em uma conta de demonstração e com orçamento autorizado. A geração do ZIP não executa esses ensaios nem confirma o deploy das ferramentas no servidor.
