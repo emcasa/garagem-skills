@@ -1,73 +1,44 @@
 {
-  "observedOn": "2026-11-25",
-  "source": "https://app.garagem.ai/api/mcp/.well-known/tools",
-  "purpose": "Workflow reference only. This file does not filter the server catalog or grant permissions.",
+  "source": "Reviewed Garagem MCP workflow metadata and capability contracts",
+  "purpose": "Generated workflow reference only. Live discovery and server authorization remain authoritative.",
+  "fingerprint": "99f9b34e072ebf639e2b3aa96101ff5486c7421b8407ec77965f2761663020d5",
   "tools": [
     {
       "id": "analytics.get_cac_cpl",
       "transportName": "analytics_get_cac_cpl",
-      "domain": "analytics",
-      "entity": "analytics.investments",
-      "kind": "action",
+      "title": "Read CAC and CPL",
+      "description": "Read customer acquisition cost and cost per lead for an authorized period, including available spend and acquisition totals.",
+      "version": 1,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
-          "comparisonDateRange": {
-            "additionalProperties": false,
-            "properties": {
-              "from": {},
-              "to": {}
-            },
-            "required": ["from", "to"],
-            "type": "object"
-          },
           "dateRange": {
-            "additionalProperties": false,
+            "type": "object",
             "properties": {
               "from": {},
               "to": {}
             },
             "required": ["from", "to"],
-            "type": "object"
+            "additionalProperties": false
+          },
+          "comparisonDateRange": {
+            "type": "object",
+            "properties": {
+              "from": {},
+              "to": {}
+            },
+            "required": ["from", "to"],
+            "additionalProperties": false
           },
           "filters": {
-            "additionalProperties": false,
+            "type": "object",
             "properties": {
-              "assignedToId": {
-                "type": "string"
-              },
-              "campaign": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
-                  }
-                ]
-              },
               "isDemandSide": {
                 "type": "boolean"
               },
               "isSupplySide": {
                 "type": "boolean"
-              },
-              "medium": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
-                  }
-                ]
               },
               "source": {
                 "anyOf": [
@@ -75,80 +46,85 @@
                     "type": "string"
                   },
                   {
+                    "type": "array",
                     "items": {
                       "type": "string"
-                    },
-                    "type": "array"
+                    }
                   }
                 ]
+              },
+              "medium": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              "campaign": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              "assignedToId": {
+                "type": "string"
               },
               "teamId": {
                 "type": "string"
               }
             },
-            "type": "object"
+            "additionalProperties": false
           }
         },
         "required": ["dateRange"],
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "analytics.get_cac_cpl_matrix",
       "transportName": "analytics_get_cac_cpl_matrix",
-      "domain": "analytics",
-      "entity": "analytics.investments",
-      "kind": "action",
+      "title": "Read CAC and CPL by channel",
+      "description": "Read channel-level acquisition costs with separate snapshot and lead-cohort views.",
+      "version": 1,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
           "dateRange": {
-            "additionalProperties": false,
+            "type": "object",
             "properties": {
               "from": {},
               "to": {}
             },
             "required": ["from", "to"],
-            "type": "object"
+            "additionalProperties": false
           },
           "filters": {
-            "additionalProperties": false,
+            "type": "object",
             "properties": {
-              "assignedToId": {
-                "type": "string"
-              },
-              "campaign": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
-                  }
-                ]
-              },
               "isDemandSide": {
                 "type": "boolean"
               },
               "isSupplySide": {
                 "type": "boolean"
-              },
-              "medium": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
-                  }
-                ]
               },
               "source": {
                 "anyOf": [
@@ -156,175 +132,189 @@
                     "type": "string"
                   },
                   {
+                    "type": "array",
                     "items": {
                       "type": "string"
-                    },
-                    "type": "array"
+                    }
                   }
                 ]
+              },
+              "medium": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              "campaign": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              "assignedToId": {
+                "type": "string"
               },
               "teamId": {
                 "type": "string"
               }
             },
-            "type": "object"
+            "additionalProperties": false
           }
         },
         "required": ["dateRange"],
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "analytics.get_cac_cpl_trends",
       "transportName": "analytics_get_cac_cpl_trends",
-      "domain": "analytics",
-      "entity": "analytics.investments",
-      "kind": "action",
+      "title": "Read acquisition cost trends",
+      "description": "Read marketing spend, acquisition, CAC and CPL time series for an authorized period.",
+      "version": 1,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
           "dateRange": {
-            "additionalProperties": false,
+            "type": "object",
             "properties": {
               "from": {},
               "to": {}
             },
             "required": ["from", "to"],
-            "type": "object"
-          },
-          "filters": {
-            "additionalProperties": false,
-            "properties": {
-              "assignedToId": {
-                "type": "string"
-              },
-              "campaign": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
-                  }
-                ]
-              },
-              "isDemandSide": {
-                "type": "boolean"
-              },
-              "isSupplySide": {
-                "type": "boolean"
-              },
-              "medium": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
-                  }
-                ]
-              },
-              "source": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
-                  }
-                ]
-              },
-              "teamId": {
-                "type": "string"
-              }
-            },
-            "type": "object"
+            "additionalProperties": false
           },
           "granularity": {
-            "enum": ["daily", "weekly", "monthly"],
-            "type": "string"
+            "type": "string",
+            "enum": ["daily", "weekly", "monthly"]
           },
           "groupBySource": {
             "type": "boolean"
           },
           "sourceFilter": {
+            "type": "array",
             "items": {
-              "enum": ["manual", "google_ads", "meta_ads", "tiktok_ads"],
-              "type": "string"
+              "type": "string",
+              "enum": ["manual", "google_ads", "meta_ads", "tiktok_ads"]
+            }
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "isDemandSide": {
+                "type": "boolean"
+              },
+              "isSupplySide": {
+                "type": "boolean"
+              },
+              "source": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              "medium": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              "campaign": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              "assignedToId": {
+                "type": "string"
+              },
+              "teamId": {
+                "type": "string"
+              }
             },
-            "type": "array"
+            "additionalProperties": false
           }
         },
         "required": ["dateRange"],
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "analytics.get_campaign_performance_summary",
       "transportName": "analytics_get_campaign_performance_summary",
-      "domain": "analytics",
-      "entity": "analytics.campaigns",
-      "kind": "action",
+      "title": "Read campaign performance summary",
+      "description": "Read aggregate campaign spend, leads, wins, CPL, ROAS and time to close for a period.",
+      "version": 1,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
           "dateRange": {
-            "additionalProperties": false,
+            "type": "object",
             "properties": {
               "from": {},
               "to": {}
             },
             "required": ["from", "to"],
-            "type": "object"
+            "additionalProperties": false
+          },
+          "targetCustomerType": {
+            "type": "string",
+            "enum": ["demand", "supply", "both"]
           },
           "filters": {
-            "additionalProperties": false,
+            "type": "object",
             "properties": {
-              "assignedToId": {
-                "type": "string"
-              },
-              "campaign": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
-                  }
-                ]
-              },
               "isDemandSide": {
                 "type": "boolean"
               },
               "isSupplySide": {
                 "type": "boolean"
-              },
-              "medium": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
-                  }
-                ]
               },
               "source": {
                 "anyOf": [
@@ -332,114 +322,79 @@
                     "type": "string"
                   },
                   {
+                    "type": "array",
                     "items": {
                       "type": "string"
-                    },
-                    "type": "array"
+                    }
                   }
                 ]
+              },
+              "medium": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              "campaign": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              "assignedToId": {
+                "type": "string"
               },
               "teamId": {
                 "type": "string"
               }
             },
-            "type": "object"
-          },
-          "targetCustomerType": {
-            "enum": ["demand", "supply", "both"],
-            "type": "string"
+            "additionalProperties": false
           }
         },
         "required": ["dateRange"],
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "analytics.get_campaign_performance_trends",
       "transportName": "analytics_get_campaign_performance_trends",
-      "domain": "analytics",
-      "entity": "analytics.campaigns",
-      "kind": "action",
+      "title": "Read campaign performance trends",
+      "description": "Read a selected campaign-performance metric over time with the supplied period and filters.",
+      "version": 1,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
-          "channelInstanceId": {
-            "format": "uuid",
-            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "type": "string"
-          },
           "dateRange": {
-            "additionalProperties": false,
+            "type": "object",
             "properties": {
               "from": {},
               "to": {}
             },
             "required": ["from", "to"],
-            "type": "object"
-          },
-          "filters": {
-            "additionalProperties": false,
-            "properties": {
-              "assignedToId": {
-                "type": "string"
-              },
-              "campaign": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
-                  }
-                ]
-              },
-              "isDemandSide": {
-                "type": "boolean"
-              },
-              "isSupplySide": {
-                "type": "boolean"
-              },
-              "medium": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
-                  }
-                ]
-              },
-              "source": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
-                  }
-                ]
-              },
-              "teamId": {
-                "type": "string"
-              }
-            },
-            "type": "object"
-          },
-          "granularity": {
-            "enum": ["daily", "weekly", "monthly"],
-            "type": "string"
+            "additionalProperties": false
           },
           "metric": {
+            "type": "string",
             "enum": [
               "spend",
               "cpl",
@@ -449,85 +404,160 @@
               "leads",
               "impressions",
               "clicks"
-            ],
-            "type": "string"
+            ]
+          },
+          "granularity": {
+            "type": "string",
+            "enum": ["daily", "weekly", "monthly"]
+          },
+          "targetCustomerType": {
+            "type": "string",
+            "enum": ["demand", "supply", "both"]
+          },
+          "channelInstanceId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
           },
           "source": {
             "type": "string"
           },
-          "targetCustomerType": {
-            "enum": ["demand", "supply", "both"],
-            "type": "string"
+          "filters": {
+            "type": "object",
+            "properties": {
+              "isDemandSide": {
+                "type": "boolean"
+              },
+              "isSupplySide": {
+                "type": "boolean"
+              },
+              "source": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              "medium": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              "campaign": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              "assignedToId": {
+                "type": "string"
+              },
+              "teamId": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
           }
         },
         "required": ["dateRange", "metric"],
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "analytics.get_entity_metrics",
       "transportName": "analytics_get_entity_metrics",
-      "domain": "analytics",
-      "entity": "analytics.entity-metrics",
-      "kind": "action",
+      "title": "Read pipeline cohort metrics",
+      "description": "Read the current state of deal or listing cohorts whose pipeline cycles began in a period. Cohort counts are distinct from period event totals.",
+      "version": 1,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
+          "entityType": {
+            "type": "string",
+            "enum": ["deal", "listing"],
+            "description": "Entity type. SOMENTE 'deal' (negócios) ou 'listing' (imóveis) — entidades com funil de pipeline real. Para tasks (visitas/tarefas/propostas) use crm.list_tasks (lista por due_date) ou analytics.get_time_series (evolução)."
+          },
           "dateRange": {
-            "additionalProperties": false,
+            "type": "object",
             "properties": {
               "from": {
-                "description": "Start date (ISO string)",
-                "type": "string"
+                "type": "string",
+                "description": "Start date (ISO string)"
               },
               "to": {
-                "description": "End date (ISO string)",
-                "type": "string"
+                "type": "string",
+                "description": "End date (ISO string)"
               }
             },
             "required": ["from", "to"],
-            "type": "object"
-          },
-          "entityType": {
-            "description": "Entity type. SOMENTE 'deal' (negócios) ou 'listing' (imóveis) — entidades com funil de pipeline real. Para tasks (visitas/tarefas/propostas) use crm.list_tasks (lista por due_date) ou analytics.get_time_series (evolução).",
-            "enum": ["deal", "listing"],
-            "type": "string"
+            "additionalProperties": false
           },
           "scope": {
-            "additionalProperties": false,
             "description": "Filter scope — omit for the caller's default ownership scope (org-wide only for ALL-level roles). Para UMA equipe citada pelo nome, category=\"team\" e option=id resolvido com types=[\"team\"].",
+            "type": "object",
             "properties": {
               "category": {
-                "description": "Scope category",
+                "type": "string",
                 "enum": ["company", "org", "team", "user"],
-                "type": "string"
+                "description": "Scope category"
               },
               "option": {
-                "description": "Id do recorte. category=team: id da equipe (app.globalSearch types=[\"team\"]). category=user: id do corretor (types=[\"user\"]). NUNCA passe id de equipe com category=user.",
-                "type": "string"
+                "type": "string",
+                "description": "Id do recorte. category=team: id da equipe (app.globalSearch types=[\"team\"]). category=user: id do corretor (types=[\"user\"]). NUNCA passe id de equipe com category=user."
               }
             },
             "required": ["category", "option"],
-            "type": "object"
+            "additionalProperties": false
           }
         },
         "required": ["entityType", "dateRange"],
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "analytics.get_listing_lead_stats",
       "transportName": "analytics_get_listing_lead_stats",
-      "domain": "analytics",
-      "entity": "analytics.customers",
-      "kind": "list",
+      "title": "Read listing interest statistics",
+      "description": "Read active-listing lead counts, price statistics and monthly lead trends. Geographic detail contains at most the first 50 city/neighborhood groups in report order; coverage identifies omitted groups. Portfolio totals cover the full authorized report.",
+      "version": 1,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
           "monthlyLeadsRange": {
-            "additionalProperties": false,
+            "type": "object",
             "properties": {
               "from": {
                 "type": "string"
@@ -537,24 +567,29 @@
               }
             },
             "required": ["from", "to"],
-            "type": "object"
+            "additionalProperties": false
           }
         },
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "analytics.get_marketing_channel_breakdown",
       "transportName": "analytics_get_marketing_channel_breakdown",
-      "domain": "analytics",
-      "entity": "analytics.customers",
-      "kind": "action",
+      "title": "Read marketing channel breakdown",
+      "description": "Read leads, wins, investment, CAC and CPL by channel, source, medium and campaign.",
+      "version": 1,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
           "dateRange": {
-            "additionalProperties": false,
+            "type": "object",
             "properties": {
               "from": {
                 "type": "string"
@@ -564,45 +599,16 @@
               }
             },
             "required": ["from", "to"],
-            "type": "object"
+            "additionalProperties": false
           },
           "filters": {
-            "additionalProperties": false,
+            "type": "object",
             "properties": {
-              "assignedToId": {
-                "type": "string"
-              },
-              "campaign": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
-                  }
-                ]
-              },
               "isDemandSide": {
                 "type": "boolean"
               },
               "isSupplySide": {
                 "type": "boolean"
-              },
-              "medium": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
-                  }
-                ]
               },
               "source": {
                 "anyOf": [
@@ -610,49 +616,70 @@
                     "type": "string"
                   },
                   {
+                    "type": "array",
                     "items": {
                       "type": "string"
-                    },
-                    "type": "array"
+                    }
                   }
                 ]
+              },
+              "medium": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              "campaign": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              "assignedToId": {
+                "type": "string"
               },
               "teamId": {
                 "type": "string"
               }
             },
-            "type": "object"
+            "additionalProperties": false
           }
         },
         "required": ["dateRange"],
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "analytics.get_marketing_channel_metrics",
       "transportName": "analytics_get_marketing_channel_metrics",
-      "domain": "analytics",
-      "entity": "analytics.customers",
-      "kind": "action",
+      "title": "Read channel attribution metrics",
+      "description": "Read customer counts by first-touch attribution and totals with or without attribution.",
+      "version": 1,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
-          "comparisonDateRange": {
-            "additionalProperties": false,
-            "properties": {
-              "from": {
-                "type": "string"
-              },
-              "to": {
-                "type": "string"
-              }
-            },
-            "required": ["from", "to"],
-            "type": "object"
-          },
           "dateRange": {
-            "additionalProperties": false,
+            "type": "object",
             "properties": {
               "from": {
                 "type": "string"
@@ -662,45 +689,29 @@
               }
             },
             "required": ["from", "to"],
-            "type": "object"
+            "additionalProperties": false
+          },
+          "comparisonDateRange": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              }
+            },
+            "required": ["from", "to"],
+            "additionalProperties": false
           },
           "filters": {
-            "additionalProperties": false,
+            "type": "object",
             "properties": {
-              "assignedToId": {
-                "type": "string"
-              },
-              "campaign": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
-                  }
-                ]
-              },
               "isDemandSide": {
                 "type": "boolean"
               },
               "isSupplySide": {
                 "type": "boolean"
-              },
-              "medium": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
-                  }
-                ]
               },
               "source": {
                 "anyOf": [
@@ -708,36 +719,70 @@
                     "type": "string"
                   },
                   {
+                    "type": "array",
                     "items": {
                       "type": "string"
-                    },
-                    "type": "array"
+                    }
                   }
                 ]
+              },
+              "medium": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              "campaign": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              "assignedToId": {
+                "type": "string"
               },
               "teamId": {
                 "type": "string"
               }
             },
-            "type": "object"
+            "additionalProperties": false
           }
         },
         "required": ["dateRange"],
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "analytics.get_marketing_channel_trends",
       "transportName": "analytics_get_marketing_channel_trends",
-      "domain": "analytics",
-      "entity": "analytics.customers",
-      "kind": "action",
+      "title": "Read channel acquisition trends",
+      "description": "Read customer acquisition time series grouped by source, medium, campaign, customer type or channel.",
+      "version": 1,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
           "dateRange": {
-            "additionalProperties": false,
+            "type": "object",
             "properties": {
               "from": {
                 "type": "string"
@@ -747,45 +792,24 @@
               }
             },
             "required": ["from", "to"],
-            "type": "object"
+            "additionalProperties": false
+          },
+          "groupBy": {
+            "type": "string",
+            "enum": ["source", "medium", "campaign", "customerType", "channel"]
+          },
+          "granularity": {
+            "type": "string",
+            "enum": ["daily", "weekly", "monthly"]
           },
           "filters": {
-            "additionalProperties": false,
+            "type": "object",
             "properties": {
-              "assignedToId": {
-                "type": "string"
-              },
-              "campaign": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
-                  }
-                ]
-              },
               "isDemandSide": {
                 "type": "boolean"
               },
               "isSupplySide": {
                 "type": "boolean"
-              },
-              "medium": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
-                  }
-                ]
               },
               "source": {
                 "anyOf": [
@@ -793,57 +817,70 @@
                     "type": "string"
                   },
                   {
+                    "type": "array",
                     "items": {
                       "type": "string"
-                    },
-                    "type": "array"
+                    }
                   }
                 ]
+              },
+              "medium": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              "campaign": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              "assignedToId": {
+                "type": "string"
               },
               "teamId": {
                 "type": "string"
               }
             },
-            "type": "object"
-          },
-          "granularity": {
-            "enum": ["daily", "weekly", "monthly"],
-            "type": "string"
-          },
-          "groupBy": {
-            "enum": ["source", "medium", "campaign", "customerType", "channel"],
-            "type": "string"
+            "additionalProperties": false
           }
         },
         "required": ["dateRange", "groupBy"],
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "analytics.get_marketing_customer_metrics",
       "transportName": "analytics_get_marketing_customer_metrics",
-      "domain": "analytics",
-      "entity": "analytics.customers",
-      "kind": "action",
+      "title": "Read marketing customer metrics",
+      "description": "Read aggregate customer counts, wins, active and lost customers, demand and supply, and orphaned records for a period.",
+      "version": 1,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
-          "comparisonDateRange": {
-            "additionalProperties": false,
-            "properties": {
-              "from": {
-                "type": "string"
-              },
-              "to": {
-                "type": "string"
-              }
-            },
-            "required": ["from", "to"],
-            "type": "object"
-          },
           "dateRange": {
-            "additionalProperties": false,
+            "type": "object",
             "properties": {
               "from": {
                 "type": "string"
@@ -853,45 +890,29 @@
               }
             },
             "required": ["from", "to"],
-            "type": "object"
+            "additionalProperties": false
+          },
+          "comparisonDateRange": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              }
+            },
+            "required": ["from", "to"],
+            "additionalProperties": false
           },
           "filters": {
-            "additionalProperties": false,
+            "type": "object",
             "properties": {
-              "assignedToId": {
-                "type": "string"
-              },
-              "campaign": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
-                  }
-                ]
-              },
               "isDemandSide": {
                 "type": "boolean"
               },
               "isSupplySide": {
                 "type": "boolean"
-              },
-              "medium": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
-                  }
-                ]
               },
               "source": {
                 "anyOf": [
@@ -899,245 +920,287 @@
                     "type": "string"
                   },
                   {
+                    "type": "array",
                     "items": {
                       "type": "string"
-                    },
-                    "type": "array"
+                    }
                   }
                 ]
+              },
+              "medium": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              "campaign": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              "assignedToId": {
+                "type": "string"
               },
               "teamId": {
                 "type": "string"
               }
             },
-            "type": "object"
+            "additionalProperties": false
           }
         },
         "required": ["dateRange"],
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "analytics.get_marketing_investment_summary",
       "transportName": "analytics_get_marketing_investment_summary",
-      "domain": "analytics",
-      "entity": "analytics.investments",
-      "kind": "action",
+      "title": "Read marketing investment summary",
+      "description": "Read existing marketing spend totals and breakdowns by channel, campaign and source.",
+      "version": 1,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
           "dateRange": {
-            "additionalProperties": false,
+            "type": "object",
             "properties": {
               "from": {},
               "to": {}
             },
             "required": ["from", "to"],
-            "type": "object"
+            "additionalProperties": false
           }
         },
         "required": ["dateRange"],
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "analytics.get_monthly_leads_by_channel",
       "transportName": "analytics_get_monthly_leads_by_channel",
-      "domain": "analytics",
-      "entity": "analytics.customers",
-      "kind": "action",
+      "title": "Read monthly leads by channel",
+      "description": "Read monthly deal counts grouped by marketing channel over the report's fixed last-twelve-month window.",
+      "version": 1,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {},
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "analytics.get_team_login_activity",
       "transportName": "analytics_get_team_login_activity",
-      "domain": "analytics",
-      "entity": "analytics.team-login-activity",
-      "kind": "action",
+      "title": "Read team login activity",
+      "description": "Read authorized members' login and session activity, including the report's broker-role classification. Login activity is distinct from production ranking.",
+      "version": 1,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
-          "activeWithinMinutes": {
-            "description": "Janela em minutos para \"usando agora\" (default 15). Baseado em session.updatedAt.",
-            "maximum": 1440,
-            "minimum": 1,
-            "type": "integer"
-          },
           "dateRange": {
-            "additionalProperties": false,
             "description": "Periodo de logins. Omita para usar o dia de hoje (America/Sao_Paulo).",
+            "type": "object",
             "properties": {
               "from": {
-                "description": "Start date (ISO string)",
-                "type": "string"
+                "type": "string",
+                "description": "Start date (ISO string)"
               },
               "to": {
-                "description": "End date (ISO string)",
-                "type": "string"
+                "type": "string",
+                "description": "End date (ISO string)"
               }
             },
             "required": ["from", "to"],
-            "type": "object"
+            "additionalProperties": false
+          },
+          "activeWithinMinutes": {
+            "description": "Janela em minutos para \"usando agora\" (default 15). Baseado em session.updatedAt.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1440
           },
           "includeDeactivated": {
             "description": "Incluir membros desativados (default false).",
             "type": "boolean"
           }
         },
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "analytics.get_website_metrics",
       "transportName": "analytics_get_website_metrics",
-      "domain": "analytics",
-      "entity": "analytics.website",
-      "kind": "action",
+      "title": "Read website metrics",
+      "description": "Read website visits, leads and conversion metrics for a period.",
+      "version": 1,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
           "from": {
-            "description": "Start date (ISO string)",
-            "type": "string"
+            "type": "string",
+            "description": "Start date (ISO string)"
           },
           "to": {
-            "description": "End date (ISO string)",
-            "type": "string"
+            "type": "string",
+            "description": "End date (ISO string)"
           }
         },
         "required": ["from", "to"],
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "analytics.get_website_monthly_traffic",
       "transportName": "analytics_get_website_monthly_traffic",
-      "domain": "analytics",
-      "entity": "analytics.website",
-      "kind": "action",
+      "title": "Read monthly website traffic",
+      "description": "Read website visitors, page views and website leads aggregated by month.",
+      "version": 1,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
           "from": {
+            "type": "string"
+          },
+          "to": {
             "type": "string"
           },
           "siteId": {
             "type": "string"
           },
           "siteIds": {
+            "type": "array",
             "items": {
               "type": "string"
-            },
-            "type": "array"
-          },
-          "to": {
-            "type": "string"
+            }
           }
         },
         "required": ["from", "to"],
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "analytics.get_website_traffic_trend",
       "transportName": "analytics_get_website_traffic_trend",
-      "domain": "analytics",
-      "entity": "analytics.website",
-      "kind": "action",
+      "title": "Read website traffic trends",
+      "description": "Read daily page views, unique visitors and website leads for a period, optionally filtered by site.",
+      "version": 1,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
           "from": {
+            "type": "string"
+          },
+          "to": {
             "type": "string"
           },
           "siteId": {
             "type": "string"
           },
           "siteIds": {
+            "type": "array",
             "items": {
               "type": "string"
-            },
-            "type": "array"
-          },
-          "to": {
-            "type": "string"
+            }
           }
         },
         "required": ["from", "to"],
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "analytics.list_campaign_performance",
       "transportName": "analytics_list_campaign_performance",
-      "domain": "analytics",
-      "entity": "analytics.campaigns",
-      "kind": "action",
+      "title": "List campaign performance",
+      "description": "Read per-campaign spend, leads, wins, CPL, ROAS, revenue and available advertising-platform metrics.",
+      "version": 1,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
-          "channelInstanceId": {
-            "format": "uuid",
-            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "type": "string"
-          },
           "dateRange": {
-            "additionalProperties": false,
+            "type": "object",
             "properties": {
               "from": {},
               "to": {}
             },
             "required": ["from", "to"],
-            "type": "object"
+            "additionalProperties": false
+          },
+          "targetCustomerType": {
+            "type": "string",
+            "enum": ["demand", "supply", "both"]
+          },
+          "channelInstanceId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "source": {
+            "type": "string"
           },
           "filters": {
-            "additionalProperties": false,
+            "type": "object",
             "properties": {
-              "assignedToId": {
-                "type": "string"
-              },
-              "campaign": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
-                  }
-                ]
-              },
               "isDemandSide": {
                 "type": "boolean"
               },
               "isSupplySide": {
                 "type": "boolean"
-              },
-              "medium": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "items": {
-                      "type": "string"
-                    },
-                    "type": "array"
-                  }
-                ]
               },
               "source": {
                 "anyOf": [
@@ -1145,339 +1208,525 @@
                     "type": "string"
                   },
                   {
+                    "type": "array",
                     "items": {
                       "type": "string"
-                    },
-                    "type": "array"
+                    }
                   }
                 ]
+              },
+              "medium": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              "campaign": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              },
+              "assignedToId": {
+                "type": "string"
               },
               "teamId": {
                 "type": "string"
               }
             },
-            "type": "object"
-          },
-          "source": {
-            "type": "string"
-          },
-          "targetCustomerType": {
-            "enum": ["demand", "supply", "both"],
-            "type": "string"
+            "additionalProperties": false
           }
         },
         "required": ["dateRange"],
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "analytics.list_marketing_investment_inventory",
       "transportName": "analytics_list_marketing_investment_inventory",
-      "domain": "analytics",
-      "entity": "analytics.investments",
-      "kind": "list",
+      "title": "List marketing investments",
+      "description": "Read existing tenant marketing investment rows for the last ninety days, excluding provider payloads and advertising credentials.",
+      "version": 1,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {},
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "analytics.list_sites",
       "transportName": "analytics_list_sites",
-      "domain": "analytics",
-      "entity": "analytics.website",
-      "kind": "list",
+      "title": "List marketing websites",
+      "description": "List the connected workspace's published marketing sites and publication status.",
+      "version": 1,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {},
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "crm.create_task",
       "transportName": "crm_create_task",
-      "domain": "crm",
-      "entity": "crm.task",
-      "kind": "create",
+      "title": "Create a follow-up task",
+      "description": "Create a requested CRM task on an accessible deal with the supplied title, type, due date and assignment. Changes workspace data.",
+      "version": 2,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
-          "assignedToId": {
-            "description": "OMITA para atribuir a VOCÊ MESMO (corretor atual). Só informe para delegar a OUTRO usuário (id via app.globalSearch com types=[\"user\"]). NUNCA passe zeros/placeholder.",
-            "format": "uuid",
-            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "type": "string"
+          "title": {
+            "type": "string",
+            "minLength": 3,
+            "description": "Título curto e claro (ex: 'Visita - Apto Moema', 'Proposta R$ 950k - João')."
+          },
+          "type": {
+            "type": "string",
+            "enum": ["todo", "appointment", "offer"],
+            "description": "todo = tarefa/follow-up; appointment = VISITA; offer = PROPOSTA. Só estes três são suportados aqui."
+          },
+          "dealType": {
+            "type": "string",
+            "enum": ["sale", "rental"],
+            "description": "OBRIGATÓRIO: 'sale' = venda, 'rental' = locação. Use o dealType da negociação do cliente (veja crm.get_deal_info)."
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+            "description": "Data/hora ISO 8601 em UTC terminando em 'Z' (ex: '2026-06-27T18:00:00.000Z'). Converta o horário LOCAL do corretor (BRT = UTC-3) para UTC: uma VISITA às 15:00 vira '...T18:00:00.000Z'. (startTime guarda a hora local 'HH:MM'.)"
           },
           "dealId": {
             "description": "Negociação vinculada (RECOMENDADO sempre). Resolva antes com crm.list_deals / crm.get_deal_info / crm.search_contacts. Nunca invente. Aceita o código da negociação que a pessoa vê (NEG-000123 ou 000123), não só UUID. Nunca peça um UUID.",
-            "minLength": 1,
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
-          "dealType": {
-            "description": "OBRIGATÓRIO: 'sale' = venda, 'rental' = locação. Use o dealType da negociação do cliente (veja crm.get_deal_info).",
-            "enum": ["sale", "rental"],
-            "type": "string"
+          "listingId": {
+            "description": "Imóvel vinculado à ATIVIDADE (visita/proposta) — não é a associação negociação↔imóvel. OBRIGATÓRIO para VISITA (appointment) — use o id de search_listings/recommend_listings. Visitas em endereço fora do catálogo devem ser criadas na tela (precisam de coordenadas). Aceita o código do imóvel que a pessoa vê, não só UUID. Nunca peça um UUID.",
+            "type": "string",
+            "minLength": 1
+          },
+          "assignedToId": {
+            "description": "OMITA para atribuir a VOCÊ MESMO (corretor atual). Só informe para delegar a OUTRO usuário (id via app.globalSearch com types=[\"user\"]). NUNCA passe zeros/placeholder.",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
           },
           "description": {
             "description": "Observações livres.",
             "type": "string"
           },
-          "dueDate": {
-            "description": "Data/hora ISO 8601 em UTC terminando em 'Z' (ex: '2026-06-27T18:00:00.000Z'). Converta o horário LOCAL do corretor (BRT = UTC-3) para UTC: uma VISITA às 15:00 vira '...T18:00:00.000Z'. (startTime guarda a hora local 'HH:MM'.)",
-            "format": "date-time",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
-            "type": "string"
-          },
-          "listingId": {
-            "description": "Imóvel vinculado à ATIVIDADE (visita/proposta) — não é a associação negociação↔imóvel. OBRIGATÓRIO para VISITA (appointment) — use o id de search_listings/recommend_listings. Visitas em endereço fora do catálogo devem ser criadas na tela (precisam de coordenadas). Aceita o código do imóvel que a pessoa vê, não só UUID. Nunca peça um UUID.",
-            "minLength": 1,
-            "type": "string"
-          },
-          "title": {
-            "description": "Título curto e claro (ex: 'Visita - Apto Moema', 'Proposta R$ 950k - João').",
-            "minLength": 3,
-            "type": "string"
-          },
-          "type": {
-            "description": "todo = tarefa/follow-up; appointment = VISITA; offer = PROPOSTA. Só estes três são suportados aqui.",
-            "enum": ["todo", "appointment", "offer"],
-            "type": "string"
-          },
           "typeConfig": {
-            "additionalProperties": false,
             "description": "Config do tipo. VISITA: {startTime, duration}. PROPOSTA venda: {amount}. PROPOSTA locação: {rentValue, includesUtilities | condominiumFee/iptu}. OMITA para 'todo'.",
+            "type": "object",
             "properties": {
-              "amount": {
-                "description": "PROPOSTA de VENDA (dealType=sale): valor proposto em BRL (mín 1000). OBRIGATÓRIO p/ offer de venda.",
-                "minimum": 1000,
-                "type": "number"
-              },
-              "condominiumFee": {
-                "description": "LOCAÇÃO: condomínio mensal (quando não incluso).",
-                "type": "number"
+              "startTime": {
+                "description": "VISITA: hora HH:MM (ex '15:00'); deve bater com a hora de dueDate.",
+                "type": "string",
+                "pattern": "^\\d{2}:\\d{2}$"
               },
               "duration": {
                 "description": "VISITA: duração em minutos (15–480; padrão 60).",
-                "maximum": 480,
+                "type": "number",
                 "minimum": 15,
-                "type": "number"
+                "maximum": 480
+              },
+              "amount": {
+                "description": "PROPOSTA de VENDA (dealType=sale): valor proposto em BRL (mín 1000). OBRIGATÓRIO p/ offer de venda.",
+                "type": "number",
+                "minimum": 1000
+              },
+              "rentValue": {
+                "description": "PROPOSTA de LOCAÇÃO (dealType=rental): aluguel mensal em BRL (mín 100). OBRIGATÓRIO p/ offer de locação.",
+                "type": "number",
+                "minimum": 100
               },
               "includesUtilities": {
                 "description": "LOCAÇÃO: true se condomínio+IPTU já inclusos no aluguel; se false, informe condominiumFee e/ou iptu.",
                 "type": "boolean"
               },
+              "condominiumFee": {
+                "description": "LOCAÇÃO: condomínio mensal (quando não incluso).",
+                "type": "number"
+              },
               "iptu": {
                 "description": "LOCAÇÃO: IPTU (quando não incluso).",
                 "type": "number"
-              },
-              "rentValue": {
-                "description": "PROPOSTA de LOCAÇÃO (dealType=rental): aluguel mensal em BRL (mín 100). OBRIGATÓRIO p/ offer de locação.",
-                "minimum": 100,
-                "type": "number"
-              },
-              "startTime": {
-                "description": "VISITA: hora HH:MM (ex '15:00'); deve bater com a hora de dueDate.",
-                "pattern": "^\\d{2}:\\d{2}$",
-                "type": "string"
               }
             },
-            "type": "object"
+            "additionalProperties": false
           }
         },
         "required": ["title", "type", "dealType", "dueDate"],
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "reversible",
+        "approval": "surface",
+        "idempotency": "supported"
+      }
+    },
+    {
+      "id": "crm.edit_site",
+      "transportName": "crm_edit_site",
+      "title": "Change a website",
+      "description": "Apply a plain-language change to a website the account can edit. Saves a draft and never publishes. Changes workspace data.",
+      "version": 1,
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "siteId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "instruction": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000,
+            "description": "What to change, in plain language (pt-BR works best), e.g. 'deixe o topo da página inicial mais elegante e escuro'."
+          },
+          "pageId": {
+            "description": "Editor sites only: page to edit, from crm.get_site editor.pages. Defaults to the home page. Studio sites ignore it.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": ["siteId", "instruction"],
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "reversible",
+        "approval": "surface",
+        "idempotency": "supported"
       }
     },
     {
       "id": "crm.get_deal_info",
       "transportName": "crm_get_deal_info",
-      "domain": "crm",
-      "entity": "crm.deal",
-      "kind": "detail",
+      "title": "Read deal details",
+      "description": "Read an accessible deal's transaction type, stage, status and title.",
+      "version": 2,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
           "dealId": {
             "description": "Código da negociação que a pessoa vê (NEG-000123 ou 000123), ou o UUID se ele já veio de uma ferramenta. Quando ausente, o chat ativo resolve a negociação. Nunca peça um UUID.",
-            "minLength": 1,
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           }
         },
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "crm.get_deal_workspace",
       "transportName": "crm_get_deal_workspace",
-      "domain": "crm",
-      "entity": "crm.deal",
-      "kind": "detail",
+      "title": "Read deal workspace",
+      "description": "Read an accessible deal's contacts, products, ownership, lifecycle, history and next actions.",
+      "version": 2,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
           "dealId": {
-            "description": "Aceita o código da negociação que a pessoa vê (NEG-000123 ou 000123), não só UUID. Nunca peça um UUID.",
+            "type": "string",
             "minLength": 1,
-            "type": "string"
+            "description": "Aceita o código da negociação que a pessoa vê (NEG-000123 ou 000123), não só UUID. Nunca peça um UUID."
           },
           "historyLimit": {
-            "maximum": 10,
+            "type": "integer",
             "minimum": 0,
-            "type": "integer"
+            "maximum": 10
           }
         },
         "required": ["dealId"],
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "crm.get_follow_up_timeline",
       "transportName": "crm_get_follow_up_timeline",
-      "domain": "crm",
-      "entity": "crm.follow_up",
-      "kind": "list",
+      "title": "Read follow-up timeline",
+      "description": "Read overdue, current and upcoming follow-ups for an accessible deal or broker agenda.",
+      "version": 2,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
           "dealId": {
             "description": "Aceita o código da negociação que a pessoa vê (NEG-000123 ou 000123), não só UUID. Nunca peça um UUID.",
-            "minLength": 1,
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "from": {
+            "type": "string",
             "format": "date-time",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
-            "type": "string"
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "to": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "limit": {
+            "default": 25,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
           },
           "includeCompleted": {
             "default": false,
             "type": "boolean"
           },
-          "limit": {
-            "default": 25,
-            "maximum": 100,
-            "minimum": 1,
-            "type": "integer"
-          },
-          "to": {
-            "format": "date-time",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
-            "type": "string"
-          },
           "upcomingDays": {
             "default": 7,
-            "maximum": 31,
+            "type": "integer",
             "minimum": 1,
-            "type": "integer"
+            "maximum": 31
           }
         },
         "required": ["limit", "includeCompleted", "upcomingDays"],
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
+      }
+    },
+    {
+      "id": "crm.get_site",
+      "transportName": "crm_get_site",
+      "title": "Read a website",
+      "description": "Read one website the account can edit: editing mode, public address, publication state, pages and blocks or the recent Studio conversation.",
+      "version": 1,
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "siteId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": ["siteId"],
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
+      }
+    },
+    {
+      "id": "crm.get_site_edit",
+      "transportName": "crm_get_site_edit",
+      "title": "Read a website change",
+      "description": "Read the status and reply of a website change started with Change a website.",
+      "version": 1,
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "siteId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "editId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": ["siteId", "editId"],
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "crm.list_deals",
       "transportName": "crm_list_deals",
-      "domain": "crm",
-      "entity": "crm.deal",
-      "kind": "list",
+      "title": "List CRM deals",
+      "description": "List deals visible to the connected account, with supplied search, ownership, state and transaction-type filters.",
+      "version": 1,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
+          "state": {
+            "description": "Tenant-aware lifecycle bucket. PREFER THIS over `stage` when the user just asks for in-progress / closed deals — the server resolves it to whatever stage IDs the tenant actually uses (canonical `lead`/`active`/`closed` OR custom like `oportunidades`). Use `open` for \"minhas negociações\" / \"meus deals\" / \"oportunidades abertas\" (default). Use `closed` for \"fechados\" / \"ganhos\" / \"perdidos\". Use `all` only when explicitly asked for the full history. Combine with `dealType` and `status` as needed.",
+            "type": "string",
+            "enum": ["open", "closed", "all"]
+          },
+          "stage": {
+            "description": "Filter by raw pipeline stage id. Only use when the user names a specific stage exactly (e.g. \"draft\", \"oportunidades\"). For \"open vs closed\" semantics use `state` — passing canonical `lead`/`active` does NOT match tenants with custom workflows.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "status": {
+            "description": "Filter by status (status is a sub-step inside a stage, e.g. proposal_sent, negotiating, won, lost_price). Accepts a single value or an array (OR semantics). Prefer filtering by `state` (or `stage` if you know the exact stage id) unless the user explicitly asks for a specific status.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
           "dealType": {
             "description": "Filter by deal type. OMIT to return BOTH sale and rental — do NOT default to 'sale'. Only set when the user explicitly said venda/sale or locação/aluguel/rental; 'minhas negociações'/'meus deals' with no type means BOTH.",
-            "enum": ["sale", "rental"],
-            "type": "string"
-          },
-          "limit": {
-            "description": "Max results (default 10, max 50)",
-            "maximum": 50,
-            "minimum": 1,
-            "type": "number"
-          },
-          "mine": {
-            "description": "True for \"meus negócios\" / \"minhas negociações\" / \"meus deals\". The server applies the /negociacoes Meus filter: created by the caller, assigned to them, or watched. OMIT for team/org lists (\"negociações da equipe\", \"negociações abertas\" without meus). Do not pass another user id — mine always scopes to the caller. Combine with state=open unless they asked for closed or all history.",
-            "type": "boolean"
+            "type": "string",
+            "enum": ["sale", "rental"]
           },
           "search": {
             "description": "Text search in title, contacts, or the deal code the person sees (NEG-000123 or 000123).",
             "type": "string"
           },
+          "limit": {
+            "description": "Max results (default 10, max 50)",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 50
+          },
           "sortBy": {
             "description": "Sort field (default: createdAt)",
-            "enum": ["createdAt", "updatedAt", "title"],
-            "type": "string"
+            "type": "string",
+            "enum": ["createdAt", "updatedAt", "title"]
           },
           "sortOrder": {
             "description": "Sort direction (default: desc)",
-            "enum": ["asc", "desc"],
-            "type": "string"
+            "type": "string",
+            "enum": ["asc", "desc"]
           },
-          "stage": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              }
-            ],
-            "description": "Filter by raw pipeline stage id. Only use when the user names a specific stage exactly (e.g. \"draft\", \"oportunidades\"). For \"open vs closed\" semantics use `state` — passing canonical `lead`/`active` does NOT match tenants with custom workflows."
-          },
-          "state": {
-            "description": "Tenant-aware lifecycle bucket. PREFER THIS over `stage` when the user just asks for in-progress / closed deals — the server resolves it to whatever stage IDs the tenant actually uses (canonical `lead`/`active`/`closed` OR custom like `oportunidades`). Use `open` for \"minhas negociações\" / \"meus deals\" / \"oportunidades abertas\" (default). Use `closed` for \"fechados\" / \"ganhos\" / \"perdidos\". Use `all` only when explicitly asked for the full history. Combine with `dealType` and `status` as needed.",
-            "enum": ["open", "closed", "all"],
-            "type": "string"
-          },
-          "status": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              }
-            ],
-            "description": "Filter by status (status is a sub-step inside a stage, e.g. proposal_sent, negotiating, won, lost_price). Accepts a single value or an array (OR semantics). Prefer filtering by `state` (or `stage` if you know the exact stage id) unless the user explicitly asks for a specific status."
+          "mine": {
+            "description": "True for \"meus negócios\" / \"minhas negociações\" / \"meus deals\". The server applies the /negociacoes Meus filter: created by the caller, assigned to them, or watched. OMIT for team/org lists (\"negociações da equipe\", \"negociações abertas\" without meus). Do not pass another user id — mine always scopes to the caller. Combine with state=open unless they asked for closed or all history.",
+            "type": "boolean"
           },
           "teamId": {
             "description": "Id de UMA equipe (campo id de app.globalSearch com types=[\"team\"]). Use para \"negociações da equipe X\". NÃO busque o nome da equipe como usuário e NÃO passe esse id em outro filtro. OMITA mine quando filtrar por equipe.",
-            "minLength": 1,
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           }
         },
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
+      }
+    },
+    {
+      "id": "crm.list_site_inventory",
+      "transportName": "crm_list_site_inventory",
+      "title": "List websites",
+      "description": "List the connected workspace's websites with name, address, type, editing mode and publication status.",
+      "version": 2,
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "crm.list_tasks",
       "transportName": "crm_list_tasks",
-      "domain": "crm",
-      "entity": "crm.task",
-      "kind": "list",
+      "title": "List CRM tasks",
+      "description": "List accessible tasks or visits with supplied assignment, status and date filters.",
+      "version": 1,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
+          "type": {
+            "description": "Tipo de tarefa. 'appointment' = visita; 'offer' = proposta; 'todo' = tarefa genérica. **OMITA para listar TODOS os tipos** — \"atividades\" em pt-BR é guarda-chuva e cobre os três. Use APENAS quando o usuário pedir um tipo específico ('só visitas', 'minhas propostas', 'tarefas pendentes'). Não faça múltiplas chamadas — uma chamada sem `type` já retorna tudo.",
+            "type": "string",
+            "enum": ["todo", "appointment", "offer"]
+          },
           "assignedToId": {
             "description": "UUID de OUTRO usuário responsável (ex: \"atividades do João\"), resolvido antes via app.globalSearch com types=[\"user\"]. NÃO use crm.search_contacts — essa busca é para clientes/contatos, não corretores. Para \"minhas atividades/visitas/tarefas\" OMITA este campo e passe mine=true. NUNCA invente um UUID nem passe um placeholder/zeros (00000000-...): isso filtra por ninguém e zera o resultado.",
+            "type": "string",
             "format": "uuid",
-            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "type": "string"
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "mine": {
+            "description": "True for \"minhas visitas\" / \"minhas tarefas\" / \"minha agenda\". The server applies the /atividades Meus filter: assigned to the caller OR created by them. OMIT for another person or for the whole team. Do not also pass assignedToId.",
+            "type": "boolean"
+          },
+          "teamId": {
+            "description": "Id de UMA equipe (campo id de app.globalSearch com types=[\"team\"]). Use para \"visitas/tarefas da equipe X\". NÃO busque o nome da equipe como usuário e NÃO passe esse id em assignedToId. OMITA mine quando filtrar por equipe.",
+            "type": "string",
+            "minLength": 1
           },
           "dueDateFrom": {
             "description": "Início da janela de data AGENDADA (ISO 8601, ex: \"2026-05-22T00:00:00.000Z\"). Para \"hoje\" use o início do dia local.",
@@ -1485,20 +1734,6 @@
           },
           "dueDateTo": {
             "description": "Fim da janela de data AGENDADA (ISO 8601, ex: \"2026-05-22T23:59:59.999Z\"). Para \"hoje\" use o fim do dia local.",
-            "type": "string"
-          },
-          "limit": {
-            "description": "Quantos itens retornar. Default: 10. Max: 50.",
-            "maximum": 50,
-            "minimum": 1,
-            "type": "integer"
-          },
-          "mine": {
-            "description": "True for \"minhas visitas\" / \"minhas tarefas\" / \"minha agenda\". The server applies the /atividades Meus filter: assigned to the caller OR created by them. OMIT for another person or for the whole team. Do not also pass assignedToId.",
-            "type": "boolean"
-          },
-          "search": {
-            "description": "Texto livre para busca em título/descrição.",
             "type": "string"
           },
           "stage": {
@@ -1509,78 +1744,111 @@
             "description": "Filtrar por status. Status é um sub-passo dentro de um estágio.",
             "type": "string"
           },
-          "teamId": {
-            "description": "Id de UMA equipe (campo id de app.globalSearch com types=[\"team\"]). Use para \"visitas/tarefas da equipe X\". NÃO busque o nome da equipe como usuário e NÃO passe esse id em assignedToId. OMITA mine quando filtrar por equipe.",
-            "minLength": 1,
+          "search": {
+            "description": "Texto livre para busca em título/descrição.",
             "type": "string"
           },
-          "type": {
-            "description": "Tipo de tarefa. 'appointment' = visita; 'offer' = proposta; 'todo' = tarefa genérica. **OMITA para listar TODOS os tipos** — \"atividades\" em pt-BR é guarda-chuva e cobre os três. Use APENAS quando o usuário pedir um tipo específico ('só visitas', 'minhas propostas', 'tarefas pendentes'). Não faça múltiplas chamadas — uma chamada sem `type` já retorna tudo.",
-            "enum": ["todo", "appointment", "offer"],
-            "type": "string"
+          "limit": {
+            "description": "Quantos itens retornar. Default: 10. Max: 50.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
           }
         },
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
+      }
+    },
+    {
+      "id": "crm.publish_site",
+      "transportName": "crm_publish_site",
+      "title": "Publish a website",
+      "description": "Publish a website's current draft to its public address after the user confirms. Changes the public website.",
+      "version": 1,
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "siteId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "confirm": {
+            "type": "boolean",
+            "const": true,
+            "description": "Must be true. Publishing replaces the public site with the current draft; ask the user before calling."
+          }
+        },
+        "required": ["siteId", "confirm"],
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "external-side-effect",
+        "approval": "surface",
+        "idempotency": "supported"
       }
     },
     {
       "id": "dashboard.get_operational_briefing",
       "transportName": "dashboard_get_operational_briefing",
-      "domain": "dashboard",
-      "entity": "dashboard.operational_briefing",
-      "kind": "detail",
+      "title": "Read operational briefing",
+      "description": "Read the connected workspace's authorized operational summary and available health slices.",
+      "version": 1,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
           "windowDays": {
             "default": 30,
-            "maximum": 90,
+            "type": "integer",
             "minimum": 1,
-            "type": "integer"
+            "maximum": 90
           }
         },
         "required": ["windowDays"],
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "dashboard.get_performance_report",
       "transportName": "dashboard_get_performance_report",
-      "domain": "dashboard",
-      "entity": "dashboard.performance_report",
-      "kind": "detail",
+      "title": "Read performance report",
+      "description": "Read operational period KPIs, metric definitions and report data for the connected workspace.",
+      "version": 3,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
-          "deterministicOnly": {
-            "type": "boolean"
+          "period": {
+            "default": "previous_calendar_month",
+            "type": "string",
+            "enum": ["previous_calendar_month", "last_n_days", "month_to_date"]
+          },
+          "windowDays": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 90
           },
           "from": {
             "type": "string"
           },
-          "period": {
-            "default": "previous_calendar_month",
-            "enum": ["previous_calendar_month", "last_n_days", "month_to_date"],
+          "to": {
             "type": "string"
           },
-          "scope": {
-            "additionalProperties": false,
-            "properties": {
-              "category": {
-                "enum": ["company", "org", "team", "user"],
-                "type": "string"
-              },
-              "option": {
-                "type": "string"
-              }
-            },
-            "required": ["category", "option"],
-            "type": "object"
-          },
           "sections": {
+            "type": "array",
             "items": {
+              "type": "string",
               "enum": [
                 "performance",
                 "customers",
@@ -1589,103 +1857,177 @@
                 "attention",
                 "positives",
                 "executive"
-              ],
-              "type": "string"
-            },
-            "type": "array"
+              ]
+            }
           },
           "statusMapping": {
-            "additionalProperties": false,
+            "type": "object",
             "properties": {
-              "fromStatusId": {
-                "minLength": 1,
-                "type": "string"
-              },
               "fromStatusKey": {
-                "minLength": 1,
-                "type": "string"
-              },
-              "toStatusId": {
-                "minLength": 1,
-                "type": "string"
+                "type": "string",
+                "minLength": 1
               },
               "toStatusKey": {
-                "minLength": 1,
+                "type": "string",
+                "minLength": 1
+              },
+              "fromStatusId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "toStatusId": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "deterministicOnly": {
+            "type": "boolean"
+          },
+          "scope": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "type": "string",
+                "enum": ["company", "org", "team", "user"]
+              },
+              "option": {
                 "type": "string"
               }
             },
-            "type": "object"
-          },
-          "to": {
-            "type": "string"
-          },
-          "windowDays": {
-            "maximum": 90,
-            "minimum": 1,
-            "type": "integer"
+            "required": ["category", "option"],
+            "additionalProperties": false
           }
         },
         "required": ["period"],
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "dashboard.get_today_queue",
       "transportName": "dashboard_get_today_queue",
-      "domain": "dashboard",
-      "entity": "dashboard.broker_feed",
-      "kind": "list",
+      "title": "Read today's action queue",
+      "description": "Read the connected account's current action queue and available operational priorities.",
+      "version": 1,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
           "targetUserId": {
             "type": "string"
           }
         },
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "real-estate.get_listing_dossier",
       "transportName": "real-estate_get_listing_dossier",
-      "domain": "real-estate",
-      "entity": "real-estate.listing",
-      "kind": "detail",
+      "title": "Read property listing details",
+      "description": "Read an accessible listing's detailed property information using a returned listing identifier or visible code.",
+      "version": 4,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
           "listingId": {
-            "description": "Aceita o código do imóvel que a pessoa vê, não só UUID. Nunca peça um UUID.",
+            "type": "string",
             "minLength": 1,
-            "type": "string"
+            "description": "Aceita o código do imóvel que a pessoa vê, não só UUID. Nunca peça um UUID."
           }
         },
         "required": ["listingId"],
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     },
     {
       "id": "real-estate.search_listings",
       "transportName": "real-estate_search_listings",
-      "domain": "real-estate",
-      "entity": "real-estate.listing",
-      "kind": "list",
+      "title": "Search property listings",
+      "description": "Search the connected workspace's property catalog with supplied filters. Returns matching accessible listings and search context. Does not send messages or recommendations to external recipients.",
+      "version": 2,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
-          "bathrooms": {
-            "description": "Bathrooms as one /imoveis Atributos chip. 1, 2 and 3 are exact. 4 means 4 or more. OMIT unless the user stated a count.",
+          "query": {
+            "description": "Free-text Typesense search — ONLY use for address, building name, or listing code. OMIT in nearly every case. Do NOT pass values like '2 quartos', 'Zona Sul', 'apartamento Leblon', neighborhood lists, or transaction verbs ('compra'/'venda'/'aluguel'); those are filter-style noise that drops the result count to zero AND will be silently dropped server-side. Use the typed `bedrooms`, `locations`, `propertyTypes`, `type`, `budget` fields below instead.",
+            "type": "string"
+          },
+          "city": {
+            "description": "City name (e.g. 'São Paulo'). OMIT if unknown.",
+            "type": "string"
+          },
+          "neighborhood": {
+            "description": "Single neighborhood (exact). OMIT if unknown. Prefer 'locations' for multiple.",
+            "type": "string"
+          },
+          "state": {
+            "description": "State abbreviation: SP, RJ, MG, etc. OMIT if unknown.",
+            "type": "string"
+          },
+          "type": {
+            "description": "'rental' or 'sale'. OMIT and ask the user if they haven't specified.",
+            "type": "string",
+            "enum": ["rental", "sale"]
+          },
+          "visibility": {
+            "description": "Filter by listing visibility: 'public' (visible on portals/public sites) or 'private' (internal only). OMIT to include both.",
+            "type": "string",
+            "enum": ["public", "private"]
+          },
+          "hasPhotos": {
+            "description": "true = only listings with at least one photo (matches '/imoveis' UI 'Com fotos'); false = only listings without photos ('Sem fotos'). OMIT to include both.",
+            "type": "boolean"
+          },
+          "minPhotos": {
+            "description": "Minimum number of photos a listing must have (e.g. 5 = 'imóveis com pelo menos 5 fotos'). OMIT the field entirely unless the user asked for a photo count — do NOT invent 1.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "hasVirtualTour": {
+            "description": "true = only listings with a virtual tour; false = only without. OMIT to include both — do NOT set true unless the user explicitly asked for a virtual tour (forcing it drops most results).",
+            "type": "boolean"
+          },
+          "hasVideo": {
+            "description": "true = only listings with a video; false = only without. OMIT to include both — do NOT set true unless the user explicitly asked for a video (forcing it drops most results).",
+            "type": "boolean"
+          },
+          "budget": {
+            "description": "Max budget in BRL. OMIT the field entirely if the user didn't give a budget — do NOT invent a placeholder (not 0, not 1, not any number). A tiny placeholder silently zeroes the results.",
             "type": "number"
           },
           "bedrooms": {
             "description": "Bedrooms as one /imoveis Atributos chip, not a minimum. 1, 2 and 3 match that exact count. 4 is the last chip (4+) and includes 5+ bedrooms. OMIT unless the user stated a count — do NOT invent 0 or 1.",
             "type": "number"
           },
-          "budget": {
-            "description": "Max budget in BRL. OMIT the field entirely if the user didn't give a budget — do NOT invent a placeholder (not 0, not 1, not any number). A tiny placeholder silently zeroes the results.",
+          "bathrooms": {
+            "description": "Bathrooms as one /imoveis Atributos chip. 1, 2 and 3 are exact. 4 means 4 or more. OMIT unless the user stated a count.",
+            "type": "number"
+          },
+          "suites": {
+            "description": "Suites as one /imoveis Atributos chip. 1 and 2 are exact. 3 is the last chip (3+) and includes listings with 4 or more suites. OMIT unless the user stated a count — do NOT encode suites in `filter`.",
+            "type": "number"
+          },
+          "parkingSpots": {
+            "description": "Parking spots as the /imoveis vagas chip: a positive number means at least that many (2 includes 3- and 4-vaga listings). OMIT unless the user stated a count.",
             "type": "number"
           },
           "catalogPool": {
@@ -1693,117 +2035,83 @@
             "description": "Restrict results to the tenant catalog discovery pool (the same stage and status settings Ver imóveis uses). Leave true. Do not set false unless the user explicitly asked for listings outside that catalog. Ignored when mine is true.",
             "type": "boolean"
           },
-          "city": {
-            "description": "City name (e.g. 'São Paulo'). OMIT if unknown.",
-            "type": "string"
-          },
-          "filter": {
-            "description": "Raw Typesense filter_by escape hatch — use ONLY for fields not covered by the typed inputs above. Use ONLY the exact field names listed below — an unknown or misspelled field silently returns ZERO results, it does NOT error (e.g. use `propertyFeatures`, never a guessed `parkingSpaces`). When in doubt, OMIT this and rely on the typed inputs. Joined to the tenant + RBAC filter with AND, so it can never bypass tenant isolation. Syntax: 'field:=value', 'field:>=N', 'field:<N', 'field:=[a,b,c]', combined with ' && ' / ' || ', wrap OR groups in parens. Examples of indexed/facetable fields you can target: hasPartnership, isExclusive, hasActiveExclusivity, isNativeCapture, occupancyStatus, condition, slaStatus, hasIntegrationError, propertyFeatures, buildingAmenities, condoFee, propertyTax, marketType (primary/secondary), constructionStatus, hasAvailableUnits, listingScore, qualityScore, viewsCount, leadsCount, providerName, hasProviderSync. Example value: 'hasPartnership:=true && condoFee:<800 && propertyFeatures:=[piscina]'. OMIT if a typed input above already covers your case — duplicate filters silently AND together.",
-            "type": "string"
-          },
-          "hasPhotos": {
-            "description": "true = only listings with at least one photo (matches '/imoveis' UI 'Com fotos'); false = only listings without photos ('Sem fotos'). OMIT to include both.",
+          "mine": {
+            "description": "True only for \"meus imóveis\" / listings the caller owns. The server applies the /imoveis Meus filter (created by them, assigned to them, or watched) and does not pin the catalog discovery pool. OMIT for a general catalog search — do not set true just because the caller is a corretor.",
             "type": "boolean"
           },
-          "hasVideo": {
-            "description": "true = only listings with a video; false = only without. OMIT to include both — do NOT set true unless the user explicitly asked for a video (forcing it drops most results).",
-            "type": "boolean"
-          },
-          "hasVirtualTour": {
-            "description": "true = only listings with a virtual tour; false = only without. OMIT to include both — do NOT set true unless the user explicitly asked for a virtual tour (forcing it drops most results).",
-            "type": "boolean"
-          },
-          "latitude": {
-            "description": "Latitude for a radius search. OMIT the field entirely unless the user explicitly anchored to a point AND you have a real coordinate (user-given or geocoded). NEVER recall coordinates from memory and NEVER invent a placeholder (not 0, not 1) — for a neighborhood/city use `locations`/`city` instead. Coordinates outside Brazil are ignored.",
-            "type": "number"
-          },
-          "locations": {
-            "description": "Neighborhoods/streets of interest. OMIT if unknown — do NOT pass empty array.",
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "longitude": {
-            "description": "Longitude for a radius search. OMIT the field entirely unless the user explicitly anchored to a point AND you have a real coordinate (user-given or geocoded). NEVER recall coordinates from memory and NEVER invent a placeholder (not 0, not 1) — for a neighborhood/city use `locations`/`city` instead. Coordinates outside Brazil are ignored.",
+          "minArea": {
+            "description": "Min area in m². OMIT the field entirely unless the user stated a size — never guess, never invent a placeholder (not 0, not 1, not any number).",
             "type": "number"
           },
           "maxArea": {
             "description": "Max area in m². OMIT the field entirely unless the user stated a size — never invent a sentinel (not 0, not 1, not a huge 'no limit' number); just leave it out.",
             "type": "number"
           },
-          "maxPricePerSqm": {
-            "description": "Maximum price per m² (R$/m²). OMIT unless the user stated a per-m² ceiling — never invent a sentinel; just leave it out.",
-            "type": "number"
-          },
-          "minArea": {
-            "description": "Min area in m². OMIT the field entirely unless the user stated a size — never guess, never invent a placeholder (not 0, not 1, not any number).",
-            "type": "number"
-          },
-          "minPhotos": {
-            "description": "Minimum number of photos a listing must have (e.g. 5 = 'imóveis com pelo menos 5 fotos'). OMIT the field entirely unless the user asked for a photo count — do NOT invent 1.",
-            "maximum": 9007199254740991,
-            "minimum": 1,
-            "type": "integer"
-          },
           "minPricePerSqm": {
             "description": "Minimum price per m² (R$/m²). OMIT unless the user stated a per-m² budget — never guess or pass placeholder values.",
             "type": "number"
           },
-          "mine": {
-            "description": "True only for \"meus imóveis\" / listings the caller owns. The server applies the /imoveis Meus filter (created by them, assigned to them, or watched) and does not pin the catalog discovery pool. OMIT for a general catalog search — do not set true just because the caller is a corretor.",
-            "type": "boolean"
-          },
-          "neighborhood": {
-            "description": "Single neighborhood (exact). OMIT if unknown. Prefer 'locations' for multiple.",
-            "type": "string"
-          },
-          "pageSize": {
-            "description": "Results to return (default 10, max 20).",
-            "maximum": 20,
-            "minimum": 1,
-            "type": "number"
-          },
-          "parkingSpots": {
-            "description": "Parking spots as the /imoveis vagas chip: a positive number means at least that many (2 includes 3- and 4-vaga listings). OMIT unless the user stated a count.",
+          "maxPricePerSqm": {
+            "description": "Maximum price per m² (R$/m²). OMIT unless the user stated a per-m² ceiling — never invent a sentinel; just leave it out.",
             "type": "number"
           },
           "propertyTypes": {
             "description": "Property types (e.g. ['apartamento']). Auto-resolved to IDs. OMIT if unknown — do NOT pass empty array.",
+            "type": "array",
             "items": {
               "type": "string"
-            },
-            "type": "array"
+            }
           },
-          "query": {
-            "description": "Free-text Typesense search — ONLY use for address, building name, or listing code. OMIT in nearly every case. Do NOT pass values like '2 quartos', 'Zona Sul', 'apartamento Leblon', neighborhood lists, or transaction verbs ('compra'/'venda'/'aluguel'); those are filter-style noise that drops the result count to zero AND will be silently dropped server-side. Use the typed `bedrooms`, `locations`, `propertyTypes`, `type`, `budget` fields below instead.",
-            "type": "string"
+          "locations": {
+            "description": "Neighborhoods/streets of interest. OMIT if unknown — do NOT pass empty array.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "buildingIds": {
+            "description": "Filter to specific building IDs (e.g. returned by real-estate.find_similar_buildings). OMIT unless targeting specific buildings — do NOT pass empty array.",
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "includeMarketContext": {
+            "description": "When true, enriches each hit with compact R$/m² benchmark vs neighborhood median (valueTier, deltaVsNeighborhoodPct, label). Leave omitted/false on routine searches; pass true when comparing R$/m² or checking custo-benefício / abaixo do mercado.",
+            "type": "boolean"
+          },
+          "latitude": {
+            "description": "Latitude for a radius search. OMIT the field entirely unless the user explicitly anchored to a point AND you have a real coordinate (user-given or geocoded). NEVER recall coordinates from memory and NEVER invent a placeholder (not 0, not 1) — for a neighborhood/city use `locations`/`city` instead. Coordinates outside Brazil are ignored.",
+            "type": "number"
+          },
+          "longitude": {
+            "description": "Longitude for a radius search. OMIT the field entirely unless the user explicitly anchored to a point AND you have a real coordinate (user-given or geocoded). NEVER recall coordinates from memory and NEVER invent a placeholder (not 0, not 1) — for a neighborhood/city use `locations`/`city` instead. Coordinates outside Brazil are ignored.",
+            "type": "number"
           },
           "radiusKm": {
             "description": "Radius in km for a point/radius search (default 2). OMIT unless you are passing real user-anchored lat/lng — do NOT set a radius just because you filled lat/lng.",
             "type": "number"
           },
-          "state": {
-            "description": "State abbreviation: SP, RJ, MG, etc. OMIT if unknown.",
+          "filter": {
+            "description": "Raw Typesense filter_by escape hatch — use ONLY for fields not covered by the typed inputs above. Use ONLY the exact field names listed below — an unknown or misspelled field silently returns ZERO results, it does NOT error (e.g. use `propertyFeatures`, never a guessed `parkingSpaces`). When in doubt, OMIT this and rely on the typed inputs. Joined to the tenant + RBAC filter with AND, so it can never bypass tenant isolation. Syntax: 'field:=value', 'field:>=N', 'field:<N', 'field:=[a,b,c]', combined with ' && ' / ' || ', wrap OR groups in parens. Examples of indexed/facetable fields you can target: hasPartnership, isExclusive, hasActiveExclusivity, isNativeCapture, occupancyStatus, condition, slaStatus, hasIntegrationError, propertyFeatures, buildingAmenities, condoFee, propertyTax, marketType (primary/secondary), constructionStatus, hasAvailableUnits, listingScore, qualityScore, viewsCount, leadsCount, providerName, hasProviderSync. Example value: 'hasPartnership:=true && condoFee:<800 && propertyFeatures:=[piscina]'. OMIT if a typed input above already covers your case — duplicate filters silently AND together.",
             "type": "string"
           },
-          "suites": {
-            "description": "Suites as one /imoveis Atributos chip. 1 and 2 are exact. 3 is the last chip (3+) and includes listings with 4 or more suites. OMIT unless the user stated a count — do NOT encode suites in `filter`.",
-            "type": "number"
-          },
-          "type": {
-            "description": "'rental' or 'sale'. OMIT and ask the user if they haven't specified.",
-            "enum": ["rental", "sale"],
-            "type": "string"
-          },
-          "visibility": {
-            "description": "Filter by listing visibility: 'public' (visible on portals/public sites) or 'private' (internal only). OMIT to include both.",
-            "enum": ["public", "private"],
-            "type": "string"
+          "pageSize": {
+            "description": "Results to return (default 10, max 20).",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 20
           }
         },
         "required": ["catalogPool"],
-        "type": "object"
+        "additionalProperties": false
+      },
+      "effects": {
+        "risk": "read",
+        "approval": "never",
+        "idempotency": "not-applicable"
       }
     }
   ]
