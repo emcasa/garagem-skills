@@ -1,7 +1,7 @@
 {
   "source": "Reviewed Garagem MCP workflow metadata and capability contracts",
   "purpose": "Generated workflow reference only. Live discovery and server authorization remain authoritative.",
-  "fingerprint": "c1c3cc445ff722cb8c524922c6027a24183616be72a0f6e8fa35b90d17550ace",
+  "fingerprint": "89c936930f69d2ca85651dd30ab2c538fae967f0d236e29d596317f8a9047476",
   "tools": [
     {
       "id": "analytics.get_cac_cpl",
@@ -1010,7 +1010,7 @@
       "id": "analytics.get_team_login_activity",
       "transportName": "analytics_get_team_login_activity",
       "title": "Read team login activity",
-      "description": "Read authorized members' login and session activity, including the report's broker-role classification. Login activity is distinct from production ranking.",
+      "description": "Read authorized members' login and sign-in activity, including the report's broker-role classification. Login activity is distinct from production ranking.",
       "version": 1,
       "inputSchema": {
         "type": "object",
@@ -1032,7 +1032,7 @@
             "additionalProperties": false
           },
           "activeWithinMinutes": {
-            "description": "Janela em minutos para \"usando agora\" (default 15). Baseado em session.updatedAt.",
+            "description": "Janela em minutos para \"usando agora\" (default 15). Baseado na atividade de acesso mais recente.",
             "type": "integer",
             "minimum": 1,
             "maximum": 1440
