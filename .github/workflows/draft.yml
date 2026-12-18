@@ -1,0 +1,37 @@
+name: Open a draft for generated skills
+
+on:
+  push:
+    branches: ["release/garagem-workflows-*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: skills-draft-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    if: github.repository == 'emcasa/garagem-skills' && startsWith(github.ref, 'refs/heads/release/garagem-workflows-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Open a draft only if this branch has no open PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          version=${GITHUB_REF_NAME#release/garagem-workflows-}
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          existing=$(gh pr list --base main --head "$GITHUB_REF_NAME" --state open --json number --jq 'length')
+          if [[ "$existing" != 0 ]]; then
+            echo "Updated the existing pull request."
+            exit 0
+          fi
+          gh pr create --base main --head "$GITHUB_REF_NAME" --draft \
+            --title "Update Garagem skills to $version" \
+            --body "Generated Claude package. Review the file changes, version, live connector and pending directory reviews before merging."
