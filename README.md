@@ -4,9 +4,11 @@ Skills e integrações MCP do Garagem para consultar imóveis, acompanhar negoci
 
 ## Conectar no Claude
 
-Instale o plugin e abra a seção de conectores na página dele. Conecte o Garagem, entre na sua conta e confira a imobiliária antes de autorizar. A conexão usa OAuth; não cole senhas, chaves ou códigos de autorização em uma conversa. O acesso respeita suas permissões e os recursos disponíveis na sua conta.
+Para usar as ferramentas, abra o [conector Garagem no diretório do Claude](https://claude.ai/directory/garagem). Se você já instalou o plugin deste repositório, também pode abrir a seção de conectores na página dele. O plugin inclui orientações para trabalhar com imóveis, CRM e relatórios.
 
-Em uma nova conversa, habilite o Garagem no menu de plugins e experimente:
+Conecte o Garagem, entre na sua conta e confira a imobiliária antes de autorizar. A conexão usa OAuth. Não cole senhas, chaves ou códigos de autorização em uma conversa. O acesso respeita suas permissões e os recursos disponíveis na sua conta.
+
+Em uma nova conversa, habilite o Garagem e experimente as seguintes perguntas.
 
 - “Mostre apartamentos à venda em São Paulo por até R$ 800 mil.”
 - “Resuma minhas negociações em andamento e os acompanhamentos atrasados.”
@@ -23,6 +25,10 @@ O plugin usa o catálogo de fluxos públicos em `https://app.garagem.ai/api/mcp/
 O relatório de interesse em imóveis inclui até os primeiros 50 grupos de cidade/bairro, com indicação de cobertura quando há mais grupos. Os totais do portfólio e a evolução mensal continuam abrangendo o relatório autorizado completo.
 
 As orientações cobrem os vinte relatórios de analytics de aquisição, campanhas, investimento, sites, interesse em imóveis e acessos da equipe, além do resumo operacional. Os fluxos não fazem compras, pagamentos, transferências, envio de mensagens a clientes, alterações de acesso, exclusões ou assinatura de contratos. Outros clientes MCP podem oferecer ferramentas adicionais; as orientações deste plugin mantêm esse limite.
+
+## Atualizações
+
+Este repositório distribui o pacote gerado pelo Garagem. Cada versão passa por revisão em um pull request antes de chegar à branch principal. Para sugerir mudanças, abra uma issue sem incluir dados de clientes ou credenciais.
 
 ## Privacidade e suporte
 
