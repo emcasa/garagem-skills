@@ -1,7 +1,7 @@
 {
   "source": "Reviewed Garagem MCP workflow metadata and capability contracts",
   "purpose": "Generated workflow reference only. Live discovery and server authorization remain authoritative.",
-  "fingerprint": "89c936930f69d2ca85651dd30ab2c538fae967f0d236e29d596317f8a9047476",
+  "fingerprint": "7465073f8a86dce8e67c4306c08561e3ec2a88a820f146f0b2e158907c536ee3",
   "tools": [
     {
       "id": "analytics.get_cac_cpl",
@@ -1011,7 +1011,7 @@
       "transportName": "analytics_get_team_login_activity",
       "title": "Read team login activity",
       "description": "Read authorized members' login and sign-in activity, including the report's broker-role classification. Login activity is distinct from production ranking.",
-      "version": 1,
+      "version": 2,
       "inputSchema": {
         "type": "object",
         "properties": {
